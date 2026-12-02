@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
 import { LogoRail } from "@/components/LogoRail";
@@ -28,7 +29,13 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
       <section className="section">
         <div className="wrap split">
           <figure className="portrait">
-            <img src="/media/cabinet.jpg" alt={c.congress} width={960} height={1280} />
+            <Image
+              src="/media/cabinet.webp"
+              alt={c.congress}
+              width={960}
+              height={1280}
+              sizes="(max-width: 980px) 92vw, 44vw"
+            />
             <figcaption>{c.congress}</figcaption>
           </figure>
           <div className="prose">
@@ -86,7 +93,13 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
           <div className="partner-grid">
             {team.map((person) => (
               <article className="partner" key={person.name}>
-                <img src={person.image} alt={person.name} width={800} height={800} decoding="async" />
+                <Image
+                  src={person.image}
+                  alt={person.name}
+                  width={320}
+                  height={320}
+                  sizes="(max-width: 980px) 120px, 160px"
+                />
                 <div>
                   <p className="role">{person.role[locale]}</p>
                   <h3>{person.name}</h3>

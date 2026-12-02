@@ -76,7 +76,26 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
               {c.applyTitle}
             </h2>
             <p className="lede">{c.applyLede}</p>
-            <ApplyForm locale={locale} />
+            <ApplyForm
+              locale={locale}
+              copy={{
+                formName: c.formName,
+                formEmail: c.formEmail,
+                formPhone: c.formPhone,
+                formSubject: c.formSubject,
+                formMessage: c.formMessage,
+                formSend: c.formSend,
+                formSent: c.formSent,
+                formFallback: c.formFallback,
+                formRequired: c.formRequired,
+                formEmailInvalid: c.formEmailInvalid,
+                applyRole: c.applyRole,
+                applyRoles: c.applyRoles,
+                applyMotivation: c.applyMotivation,
+                applyNote: c.applyNote,
+                applySend: c.applySend,
+              }}
+            />
           </div>
         </section>
       ) : null}

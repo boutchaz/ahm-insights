@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleFor } from "@/lib/article";
@@ -39,7 +40,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
             {c.by} {firm.name}
           </span>
         </p>
-        <img className="article-hero" src={article.image} alt={article.imageAlt} width={1600} height={900} />
+        <Image
+          className="article-hero"
+          src={article.image}
+          alt={article.imageAlt}
+          width={1200}
+          height={800}
+          priority
+          sizes="(max-width: 760px) 92vw, 760px"
+        />
         <div className="prose drop">
           {article.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

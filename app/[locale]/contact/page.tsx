@@ -61,7 +61,20 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <p className="note">{firm.hours[locale]}</p>
             <p className="note">{firm.oec[locale]}</p>
           </div>
-          <ContactForm locale={locale} />
+          <ContactForm
+            copy={{
+              formName: c.formName,
+              formEmail: c.formEmail,
+              formPhone: c.formPhone,
+              formSubject: c.formSubject,
+              formMessage: c.formMessage,
+              formSend: c.formSend,
+              formSent: c.formSent,
+              formFallback: c.formFallback,
+              formRequired: c.formRequired,
+              formEmailInvalid: c.formEmailInvalid,
+            }}
+          />
         </div>
       </section>
     </>

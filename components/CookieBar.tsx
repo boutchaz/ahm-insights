@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { t } from "@/lib/copy";
-import type { Locale } from "@/lib/site";
 
-export function CookieBar({ locale }: { locale: Locale }) {
-  const c = t(locale);
+export function CookieBar({
+  text,
+  accept,
+  essential,
+}: {
+  text: string;
+  accept: string;
+  essential: string;
+}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -21,13 +26,18 @@ export function CookieBar({ locale }: { locale: Locale }) {
 
   return (
     <div className="cookie" role="dialog" aria-label="Cookies">
-      <p>{c.cookieText}</p>
+      <p>{text}</p>
       <div className="cookie-actions">
         <button className="btn btn-amber" type="button" onClick={() => choose("all")}>
-          {c.cookieAccept}
+          {accept}
         </button>
-        <button className="btn btn-line" type="button" onClick={() => choose("essential")} style={{ color: "#faf6f0", borderColor: "rgba(250,246,240,.3)" }}>
-          {c.cookieEssential}
+        <button
+          className="btn btn-line"
+          type="button"
+          onClick={() => choose("essential")}
+          style={{ color: "#faf6f0", borderColor: "rgba(250,246,240,.3)" }}
+        >
+          {essential}
         </button>
       </div>
     </div>

@@ -1,17 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { t } from "@/lib/copy";
 import { firm, type Locale } from "@/lib/site";
 
 type Errors = Record<string, string>;
+
+export type ContactFormCopy = {
+  formName: string;
+  formEmail: string;
+  formPhone: string;
+  formSubject: string;
+  formMessage: string;
+  formSend: string;
+  formSent: string;
+  formFallback: string;
+  formRequired: string;
+  formEmailInvalid: string;
+};
+
+export type ApplyFormCopy = ContactFormCopy & {
+  applyRole: string;
+  applyRoles: readonly string[];
+  applyMotivation: string;
+  applyNote: string;
+  applySend: string;
+};
 
 function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function ContactForm({ locale }: { locale: Locale }) {
-  const c = t(locale);
+export function ContactForm({ copy }: { copy: ContactFormCopy }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
@@ -25,14 +44,20 @@ export function ContactForm({ locale }: { locale: Locale }) {
     const subject = String(data.get("subject") || "").trim();
     const message = String(data.get("message") || "").trim();
     const next: Errors = {};
-    if (!name) next.name = c.formRequired;
-    if (!email || !validEmail(email)) next.email = c.formEmailInvalid;
-    if (!phone) next.phone = c.formRequired;
-    if (!subject) next.subject = c.formRequired;
-    if (!message) next.message = c.formRequired;
+    if (!name) next.name = copy.formRequired;
+    if (!email || !validEmail(email)) next.email = copy.formEmailInvalid;
+    if (!phone) next.phone = copy.formRequired;
+    if (!subject) next.subject = copy.formRequired;
+    if (!message) next.message = copy.formRequired;
     setErrors(next);
     if (Object.keys(next).length) return;
-    const body = [`${c.formName}: ${name}`, `${c.formEmail}: ${email}`, `${c.formPhone}: ${phone}`, "", message].join("\n");
+    const body = [
+      `${copy.formName}: ${name}`,
+      `${copy.formEmail}: ${email}`,
+      `${copy.formPhone}: ${phone}`,
+      "",
+      message,
+    ].join("\n");
     window.location.href = `mailto:${firm.emails.general}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -46,28 +71,27 @@ export function ContactForm({ locale }: { locale: Locale }) {
         </label>
       </div>
       <div className="form-row">
-        <Field label={c.formName} name="name" error={errors.name} />
-        <Field label={c.formEmail} name="email" type="email" error={errors.email} />
+        <Field label={copy.formName} name="name" error={errors.name} />
+        <Field label={copy.formEmail} name="email" type="email" error={errors.email} />
       </div>
       <div className="form-row">
-        <Field label={c.formPhone} name="phone" type="tel" error={errors.phone} />
-        <Field label={c.formSubject} name="subject" error={errors.subject} />
+        <Field label={copy.formPhone} name="phone" type="tel" error={errors.phone} />
+        <Field label={copy.formSubject} name="subject" error={errors.subject} />
       </div>
-      <Field label={c.formMessage} name="message" textarea error={errors.message} />
+      <Field label={copy.formMessage} name="message" textarea error={errors.message} />
       <button className="btn btn-solid" type="submit">
-        {c.formSend}
+        {copy.formSend}
       </button>
       {sent ? (
         <p className="success">
-          {c.formSent} {c.formFallback} <a href={`mailto:${firm.emails.general}`}>{firm.emails.general}</a>.
+          {copy.formSent} {copy.formFallback} <a href={`mailto:${firm.emails.general}`}>{firm.emails.general}</a>.
         </p>
       ) : null}
     </form>
   );
 }
 
-export function ApplyForm({ locale }: { locale: Locale }) {
-  const c = t(locale);
+export function ApplyForm({ locale, copy }: { locale: Locale; copy: ApplyFormCopy }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
@@ -81,15 +105,24 @@ export function ApplyForm({ locale }: { locale: Locale }) {
     const role = String(data.get("role") || "").trim();
     const message = String(data.get("message") || "").trim();
     const next: Errors = {};
-    if (!name) next.name = c.formRequired;
-    if (!email || !validEmail(email)) next.email = c.formEmailInvalid;
-    if (!phone) next.phone = c.formRequired;
-    if (!role) next.role = c.formRequired;
-    if (!message) next.message = c.formRequired;
+    if (!name) next.name = copy.formRequired;
+    if (!email || !validEmail(email)) next.email = copy.formEmailInvalid;
+    if (!phone) next.phone = copy.formRequired;
+    if (!role) next.role = copy.formRequired;
+    if (!message) next.message = copy.formRequired;
     setErrors(next);
     if (Object.keys(next).length) return;
     const subject = locale === "fr" ? `Candidature — ${role}` : `Application — ${role}`;
-    const body = [`${c.formName}: ${name}`, `${c.formEmail}: ${email}`, `${c.formPhone}: ${phone}`, `${c.applyRole}: ${role}`, "", message, "", c.applyNote].join("\n");
+    const body = [
+      `${copy.formName}: ${name}`,
+      `${copy.formEmail}: ${email}`,
+      `${copy.formPhone}: ${phone}`,
+      `${copy.applyRole}: ${role}`,
+      "",
+      message,
+      "",
+      copy.applyNote,
+    ].join("\n");
     window.location.href = `mailto:${firm.emails.general}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -103,32 +136,32 @@ export function ApplyForm({ locale }: { locale: Locale }) {
         </label>
       </div>
       <div className="form-row">
-        <Field label={c.formName} name="name" error={errors.name} />
-        <Field label={c.formEmail} name="email" type="email" error={errors.email} />
+        <Field label={copy.formName} name="name" error={errors.name} />
+        <Field label={copy.formEmail} name="email" type="email" error={errors.email} />
       </div>
       <div className="form-row">
-        <Field label={c.formPhone} name="phone" type="tel" error={errors.phone} />
+        <Field label={copy.formPhone} name="phone" type="tel" error={errors.phone} />
         <label>
-          {c.applyRole}
+          {copy.applyRole}
           <select name="role" defaultValue="">
             <option value="" disabled>
               —
             </option>
-            {c.applyRoles.map((role) => (
+            {copy.applyRoles.map((role) => (
               <option key={role}>{role}</option>
             ))}
           </select>
           {errors.role ? <span className="error">{errors.role}</span> : null}
         </label>
       </div>
-      <Field label={c.applyMotivation} name="message" textarea error={errors.message} />
-      <p className="note">{c.applyNote}</p>
+      <Field label={copy.applyMotivation} name="message" textarea error={errors.message} />
+      <p className="note">{copy.applyNote}</p>
       <button className="btn btn-solid" type="submit">
-        {c.applySend}
+        {copy.applySend}
       </button>
       {sent ? (
         <p className="success">
-          {c.formSent} {c.formFallback} <a href={`mailto:${firm.emails.general}`}>{firm.emails.general}</a>.
+          {copy.formSent} {copy.formFallback} <a href={`mailto:${firm.emails.general}`}>{firm.emails.general}</a>.
         </p>
       ) : null}
     </form>

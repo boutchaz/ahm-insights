@@ -5,20 +5,22 @@ import "./globals.css";
 const display = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-display",
   display: "swap",
+  preload: true,
 });
 
 const sans = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ahm-insights.ma"),
+  metadataBase: new URL("https://ahm-insights.vercel.app"),
   title: {
     default: "AHM Insights — Audit, expertise comptable, conseil",
     template: "%s · AHM Insights",
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AHM Insights",
     description: "Giving way to your success. Audit, tax and advisory from Fes, Casablanca and Rabat.",
-    images: ["/media/cabinet.jpg"],
+    images: ["/media/cabinet.webp"],
     locale: "fr_MA",
     type: "website",
   },

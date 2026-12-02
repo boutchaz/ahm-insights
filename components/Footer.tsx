@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { t } from "@/lib/copy";
 import { firm, offices, pathFor, type Locale } from "@/lib/site";
@@ -10,7 +11,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <img src="/media/logo-white.png" alt="AHM Insights" />
+          <Image src="/media/logo-white.webp" alt="AHM Insights" width={180} height={53} sizes="180px" loading="lazy" />
           <p className="tagline" style={{ color: "#f3eee6" }}>
             {firm.tagline}
           </p>

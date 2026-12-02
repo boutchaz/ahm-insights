@@ -28,7 +28,7 @@ const fr: Article = {
   dateIso: "2026-09-11",
   excerpt:
     "Moins fréquente que la fusion-absorption, la scission permet de transférer tout ou partie du patrimoine d’une société vers une ou plusieurs autres entités, dans un cadre juridique précis.",
-  image: "/media/article.jpg",
+  image: "/media/article.webp",
   imageAlt: "Architecture symétrique, en écho à une réorganisation structurée.",
   intro: [
     "Dans un environnement où les entreprises sont régulièrement amenées à réorganiser leurs activités, à isoler certaines branches d’exploitation ou à rationaliser leur structure juridique, la scission constitue un outil de restructuration qui mérite une attention particulière.",
@@ -148,7 +148,7 @@ const en: Article = {
   dateIso: "2026-09-11",
   excerpt:
     "Less common than a merger by absorption, a demerger transfers all or part of a company’s estate to one or more other entities, inside a specific legal frame.",
-  image: "/media/article.jpg",
+  image: "/media/article.webp",
   imageAlt: "Symmetrical architecture, echoing a structured reorganisation.",
   intro: [
     "Companies are regularly asked to reorganise their activities, isolate an operating branch, or simplify their legal structure. In that setting, the demerger deserves careful attention.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { clients } from "@/lib/site";
 
 export function LogoRail() {
@@ -7,7 +8,14 @@ export function LogoRail() {
       <div className="rail-track">
         {row.map((client, index) => (
           <div className="logo-tile" key={`${client.src}-${index}`}>
-            <img src={client.src} alt={index < clients.length ? client.alt : ""} />
+            <Image
+              src={client.src}
+              alt={index < clients.length ? client.alt : ""}
+              width={130}
+              height={58}
+              sizes="130px"
+              loading="lazy"
+            />
           </div>
         ))}
       </div>

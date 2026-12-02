@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleFor } from "@/lib/article";
@@ -35,7 +36,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       <section className="section" style={{ paddingTop: 12 }}>
         <div className="wrap">
           <Link className="journal-card" href={pathFor(locale, `/journal/${article.slug}`)}>
-            <img src={article.image} alt="" width={1200} height={800} />
+            <Image src={article.image} alt="" width={525} height={350} sizes="(max-width: 980px) 92vw, 280px" />
             <div>
               <p className="meta">
                 <span>{article.category}</span>

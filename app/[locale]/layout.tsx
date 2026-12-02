@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { CookieBar } from "@/components/CookieBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { t } from "@/lib/copy";
 import { isLocale, type Locale } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -17,6 +18,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const c = t(locale);
   return (
     <>
       <LocaleLang locale={locale} />
@@ -26,7 +28,7 @@ export default async function LocaleLayout({
       <Header locale={locale} />
       <main id="content">{children}</main>
       <Footer locale={locale} />
-      <CookieBar locale={locale} />
+      <CookieBar text={c.cookieText} accept={c.cookieAccept} essential={c.cookieEssential} />
     </>
   );
 }

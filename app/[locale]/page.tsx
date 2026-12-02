@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
@@ -54,11 +55,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="hero-visual">
             <figure className="hero-frame">
-              <img
-                src="/media/cabinet.jpg"
+              <Image
+                src="/media/cabinet.webp"
                 alt={c.congress}
                 width={960}
                 height={1280}
+                priority
+                sizes="(max-width: 980px) 92vw, 42vw"
               />
             </figure>
             <div className="hero-card">
@@ -84,7 +87,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="section">
         <div className="wrap split">
           <figure className="portrait">
-            <img src="/media/hero.jpg" alt={locale === "fr" ? "Réunion de travail dans un bureau contemporain à Casablanca" : "A working session in a contemporary Casablanca office"} width={1376} height={768} />
+            <Image
+              src="/media/hero.webp"
+              alt={
+                locale === "fr"
+                  ? "Réunion de travail dans un bureau contemporain à Casablanca"
+                  : "A working session in a contemporary Casablanca office"
+              }
+              width={1200}
+              height={669}
+              sizes="(max-width: 980px) 92vw, 44vw"
+            />
           </figure>
           <div>
             <p className="kicker">{c.aboutKicker}</p>
@@ -167,7 +180,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="partner-grid">
             {team.map((person) => (
               <article className="partner" key={person.name}>
-                <img src={person.image} alt={person.name} width={800} height={800} decoding="async" />
+                <Image
+                  src={person.image}
+                  alt={person.name}
+                  width={320}
+                  height={320}
+                  sizes="(max-width: 980px) 120px, 160px"
+                />
                 <div>
                   <p className="role">{person.role[locale]}</p>
                   <h3>{person.name}</h3>
