@@ -14,7 +14,7 @@ export function LogoRail() {
               width={280}
               height={120}
               sizes="(max-width: 640px) 280px, 168px"
-              loading="lazy"
+              loading="eager"
             />
           </div>
         ))}

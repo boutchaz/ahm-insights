@@ -364,6 +364,8 @@ h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -0
 .rail-track {
   display: flex;
   gap: 18px;
+  /* Include the final gap so -50% lands exactly on the repeated logo set. */
+  padding-right: 18px;
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
@@ -391,9 +393,8 @@ h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -0
   flex: 0 0 auto;
 }
 .logo-tile img {
-  max-height: 72px;
-  width: auto;
-  max-width: 168px;
+  width: 168px;
+  height: 72px;
   object-fit: contain;
   opacity: 0.78;
   filter: grayscale(1);
@@ -902,6 +903,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--amber); box-shad
   .rail::after { width: 28px; }
   .rail-track {
     gap: 40px;
+    padding-right: 40px;
     animation-duration: 42s;
     -webkit-animation-duration: 42s;
   }
@@ -911,8 +913,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--amber); box-shad
     padding: 18px 22px;
   }
   .logo-tile img {
-    max-height: 120px;
-    max-width: 280px;
+    width: 280px;
+    height: 120px;
     opacity: 0.95;
   }
 }
