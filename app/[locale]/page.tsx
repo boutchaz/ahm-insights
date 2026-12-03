@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
 import { LogoRail } from "@/components/LogoRail";
+import { TransitionLink } from "@/components/TransitionLink";
 import { t } from "@/lib/copy";
 import { isLocale, pathFor, team } from "@/lib/site";
 import { servicesFor } from "@/lib/services";
@@ -44,12 +44,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="lede">{c.heroLede}</p>
             <p className="hero-note">{c.heroNote}</p>
             <div className="hero-actions">
-              <Link className="btn btn-solid" href={pathFor(locale, "/contact")}>
+              <TransitionLink className="btn btn-solid" href={pathFor(locale, "/contact")}>
                 {c.cta}
-              </Link>
-              <Link className="btn btn-line" href={pathFor(locale, "/metiers")}>
+              </TransitionLink>
+              <TransitionLink className="btn btn-line" href={pathFor(locale, "/metiers")}>
                 {c.servicesKicker}
-              </Link>
+              </TransitionLink>
             </div>
           </div>
           <div className="hero-visual">
@@ -88,14 +88,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="service-index">
             {services.map((service) => (
-              <Link className="service-row" key={service.slug} href={pathFor(locale, `/metiers/${service.slug}`)}>
+              <TransitionLink className="service-row" key={service.slug} href={pathFor(locale, `/metiers/${service.slug}`)}>
                 <span className="num">{service.num}</span>
                 <h3>{service.title}</h3>
                 <p className="summary">{service.summary}</p>
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
-              </Link>
+              </TransitionLink>
             ))}
           </div>
         </div>
@@ -134,9 +134,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <Link className="btn btn-line" href={pathFor(locale, "/cabinet")}>
+            <TransitionLink className="btn btn-line" href={pathFor(locale, "/cabinet")}>
               {c.discover}
-            </Link>
+            </TransitionLink>
           </div>
         </div>
       </section>

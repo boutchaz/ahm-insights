@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink } from "@/components/TransitionLink";
 import { t } from "@/lib/copy";
 import { pathFor, type Locale } from "@/lib/site";
 
@@ -20,9 +20,9 @@ export function Cta({ locale }: { locale: Locale }) {
           <h2>{c.talkTitle}</h2>
           <p>{c.talkText}</p>
         </div>
-        <Link className="btn btn-amber" href={pathFor(locale, "/contact")}>
+        <TransitionLink className="btn btn-amber" href={pathFor(locale, "/contact")}>
           {c.cta}
-        </Link>
+        </TransitionLink>
       </section>
     </div>
   );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { TransitionLink } from "@/components/TransitionLink";
 import { pathFor, type Locale } from "@/lib/site";
 
 type NavItem = { href: string; label: string };
@@ -29,9 +30,9 @@ export function HeaderNav({
   }, []);
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`} style={{ viewTransitionName: "site-header" }}>
       <div className="header-inner">
-        <Link className="brand" href={pathFor(locale)} aria-label="AHM Insights">
+        <TransitionLink className="brand" href={pathFor(locale)} aria-label="AHM Insights" direction="back">
           <Image
             src="/media/logo.webp"
             alt="AHM Insights — Audit, Tax, Advisory"
@@ -40,7 +41,7 @@ export function HeaderNav({
             priority
             sizes="168px"
           />
-        </Link>
+        </TransitionLink>
         <nav className="nav" aria-label={locale === "fr" ? "Navigation principale" : "Primary"}>
           {nav.map((item, index) => {
             const href = pathFor(locale, item.href);
@@ -52,9 +53,9 @@ export function HeaderNav({
                     /
                   </span>
                 ) : null}
-                <Link href={href} aria-current={current ? "page" : undefined}>
+                <TransitionLink href={href} aria-current={current ? "page" : undefined}>
                   {item.label}
-                </Link>
+                </TransitionLink>
               </span>
             );
           })}
@@ -68,9 +69,9 @@ export function HeaderNav({
               EN
             </Link>
           </div>
-          <Link className="btn btn-solid" href={pathFor(locale, "/contact")}>
+          <TransitionLink className="btn btn-solid" href={pathFor(locale, "/contact")}>
             {cta}
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </header>

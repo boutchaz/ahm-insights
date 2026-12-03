@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TransitionLink } from "@/components/TransitionLink";
 import { t } from "@/lib/copy";
 import { firm, offices, pathFor, type Locale } from "@/lib/site";
 import { servicesFor } from "@/lib/services";
@@ -23,7 +24,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <ul>
             {servicesFor(locale).map((service) => (
               <li key={service.slug}>
-                <Link href={pathFor(locale, `/metiers/${service.slug}`)}>{service.title}</Link>
+                <TransitionLink href={pathFor(locale, `/metiers/${service.slug}`)}>{service.title}</TransitionLink>
               </li>
             ))}
           </ul>
@@ -63,7 +64,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <span>
           © {year} {c.rights}
         </span>
-        <Link href={pathFor(locale, "/cookies")}>{c.cookiesLink}</Link>
+        <TransitionLink href={pathFor(locale, "/cookies")}>{c.cookiesLink}</TransitionLink>
       </div>
     </footer>
   );
