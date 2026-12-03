@@ -11,9 +11,9 @@ export function LogoRail() {
             <Image
               src={client.src}
               alt={index < clients.length ? client.alt : ""}
-              width={130}
-              height={58}
-              sizes="130px"
+              width={180}
+              height={78}
+              sizes="(max-width: 640px) 180px, 148px"
               loading="lazy"
             />
           </div>
