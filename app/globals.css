@@ -919,6 +919,28 @@ input:focus, textarea:focus, select:focus { border-color: var(--amber); box-shad
   }
 }
 
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .rail {
+    overflow-x: auto;
+  }
+  .rail::before,
+  .rail::after { display: none; }
+  .rail-track {
+    animation: none;
+    -webkit-animation: none;
+    transform: none;
+    -webkit-transform: none;
+    will-change: auto;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+  .logo-tile.is-repeat { display: none; }
+  .logo-tile img {
+    filter: none;
+    transition: none;
+  }
+}
+
 /* View Transitions API — page navigations */
 ::view-transition {
   pointer-events: none;
