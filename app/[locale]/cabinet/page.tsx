@@ -28,7 +28,7 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
       </section>
       <section className="section">
         <div className="wrap split">
-          <figure className="portrait">
+          <figure className="portrait is-tall">
             <Image
               src="/media/cabinet.webp"
               alt={c.congress}
