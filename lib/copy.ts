@@ -21,16 +21,15 @@ export const copy = {
     talkText:
       "À votre écoute, du lundi au vendredi de 9h à 17h — Fès, Casablanca et Rabat. Nous vous répondons dans les plus brefs délais.",
     heroKicker: "Membre de l’OEC Maroc",
-    heroTitle: "Un cabinet d’expertise, d’audit et de conseil.",
+    heroTitle: "Expertise comptable, audit et conseil pour les entreprises au Maroc.",
     heroLede:
-      "AHM Insights est votre partenaire de confiance. Fort de l’expérience de ses associés, nous vous accompagnons à chaque étape de la vie de votre entreprise, avec une expertise adaptée et de qualité.",
+      "Nous accompagnons les entreprises à chaque étape de leur développement, avec la rigueur de l’OEC Maroc.",
     heroNote:
-      "Fondé par un expert-comptable diplômé d’État, avec plus de 18 ans d’expérience dont 12 ans au sein d’un cabinet international d’audit et de conseil.",
+      "Fondé par un expert-comptable diplômé d’État — plus de 18 ans d’expérience, dont 12 ans dans un cabinet international.",
     stats: [
       { value: "18+", label: "Années d’expérience" },
       { value: "03", label: "Villes de présence" },
       { value: "07", label: "Domaines d’expertise" },
-      { value: "100%", label: "Vos intérêts d’abord" },
     ],
     aboutKicker: "Qui sommes-nous",
     aboutTitle: "Votre partenaire à chaque étape de votre succès.",
@@ -85,7 +84,8 @@ export const copy = {
     formPhone: "Téléphone",
     formSubject: "Sujet",
     formMessage: "Votre message",
-    formSend: "Envoyer le message",
+    formSend: "Préparer un email",
+    formHint: "Le bouton ouvre votre messagerie avec le message prêt à envoyer.",
     formSent: "Votre messagerie va s’ouvrir avec le message préparé.",
     formFallback: "Si rien ne s’ouvre, écrivez-nous directement à",
     formRequired: "Champ requis",
@@ -96,7 +96,7 @@ export const copy = {
     applyRoles: ["Expertise comptable", "Audit et conseil", "Support du cabinet"],
     applyMotivation: "Message de motivation",
     applyCv: "CV (PDF ou DOCX, 5 Mo maximum)",
-    applySend: "Envoyer ma candidature",
+    applySend: "Préparer ma candidature",
     applyNote: "Joignez votre CV au message. Le fichier ne peut pas être transmis automatiquement depuis le site.",
     cookieText:
       "Nous utilisons un cookie de préférence pour mémoriser votre choix. Aucune donnée n’est vendue.",
@@ -153,16 +153,15 @@ export const copy = {
     talkText:
       "Available Monday to Friday, 9am to 5pm — Fes, Casablanca and Rabat. We reply as promptly as the matter requires.",
     heroKicker: "Member of the OEC Morocco",
-    heroTitle: "An accounting, audit and advisory firm.",
+    heroTitle: "Accounting, audit and advisory for companies in Morocco.",
     heroLede:
-      "AHM Insights is your trusted partner. With the experience of its partners, we support you at every stage of your business, with tailored and rigorous expertise.",
+      "We support companies at every stage of their growth, to the standards of the OEC Morocco.",
     heroNote:
-      "Founded by a State-certified chartered accountant, with more than 18 years of experience, including 12 years inside an international audit and advisory firm.",
+      "Founded by a State-certified chartered accountant — more than 18 years of experience, including 12 years in an international firm.",
     stats: [
       { value: "18+", label: "Years of experience" },
       { value: "03", label: "Cities" },
       { value: "07", label: "Fields of expertise" },
-      { value: "100%", label: "Your interests first" },
     ],
     aboutKicker: "About us",
     aboutTitle: "Your partner at every stage of success.",
@@ -217,7 +216,8 @@ export const copy = {
     formPhone: "Phone",
     formSubject: "Subject",
     formMessage: "Your message",
-    formSend: "Send the message",
+    formSend: "Prepare an email",
+    formHint: "This opens your email app with a draft ready to send.",
     formSent: "Your email app will open with the message prepared.",
     formFallback: "If nothing opens, write to us directly at",
     formRequired: "Required field",
@@ -228,7 +228,7 @@ export const copy = {
     applyRoles: ["Accounting", "Audit and advisory", "Firm operations"],
     applyMotivation: "Cover note",
     applyCv: "CV (PDF or DOCX, 5 MB maximum)",
-    applySend: "Send my application",
+    applySend: "Prepare my application",
     applyNote: "Attach your CV to the email. The file cannot be transmitted automatically from the site.",
     cookieText: "We store one preference so we can remember your choice. Nothing is sold.",
     cookieAccept: "Accept",

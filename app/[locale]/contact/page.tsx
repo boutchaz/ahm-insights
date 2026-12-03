@@ -23,22 +23,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         </div>
       </section>
       <section className="section" style={{ paddingTop: 10 }}>
-        <div className="wrap offices">
-          {offices.map((office) => (
-            <article className="office" key={office.city.en}>
-              <p className="kicker">{office.role[locale]}</p>
-              <h2>{office.city[locale]}</h2>
-              {office.lines[locale].map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              <a href={office.map} target="_blank" rel="noreferrer">
-                {c.map}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap contact-grid">
           <div className="contact-side">
             <div>
@@ -61,20 +45,41 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <p className="note">{firm.hours[locale]}</p>
             <p className="note">{firm.oec[locale]}</p>
           </div>
-          <ContactForm
-            copy={{
-              formName: c.formName,
-              formEmail: c.formEmail,
-              formPhone: c.formPhone,
-              formSubject: c.formSubject,
-              formMessage: c.formMessage,
-              formSend: c.formSend,
-              formSent: c.formSent,
-              formFallback: c.formFallback,
-              formRequired: c.formRequired,
-              formEmailInvalid: c.formEmailInvalid,
-            }}
-          />
+          <div>
+            <p className="note" style={{ marginTop: 0, marginBottom: 14 }}>
+              {c.formHint}
+            </p>
+            <ContactForm
+              copy={{
+                formName: c.formName,
+                formEmail: c.formEmail,
+                formPhone: c.formPhone,
+                formSubject: c.formSubject,
+                formMessage: c.formMessage,
+                formSend: c.formSend,
+                formSent: c.formSent,
+                formFallback: c.formFallback,
+                formRequired: c.formRequired,
+                formEmailInvalid: c.formEmailInvalid,
+              }}
+            />
+          </div>
+        </div>
+      </section>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap offices">
+          {offices.map((office) => (
+            <article className="office" key={office.city.en}>
+              <p className="kicker">{office.role[locale]}</p>
+              <h2>{office.city[locale]}</h2>
+              {office.lines[locale].map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <a href={office.map} target="_blank" rel="noreferrer">
+                {c.map}
+              </a>
+            </article>
+          ))}
         </div>
       </section>
     </>

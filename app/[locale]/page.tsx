@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
 import { LogoRail } from "@/components/LogoRail";
 import { t } from "@/lib/copy";
-import { firm, isLocale, pathFor, team } from "@/lib/site";
+import { isLocale, pathFor, team } from "@/lib/site";
 import { servicesFor } from "@/lib/services";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const c = t(locale);
   return {
-    title: locale === "fr" ? "Cabinet d’expertise, d’audit et de conseil" : "Accounting, audit and advisory",
+    title: locale === "fr" ? "Expertise comptable, audit et conseil" : "Accounting, audit and advisory",
     description: c.heroLede,
   };
 }
@@ -33,23 +33,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h1>
               {locale === "fr" ? (
                 <>
-                  Un cabinet d’expertise, d’audit et de <em>conseil.</em>
+                  Expertise comptable, audit et <em>conseil</em> pour les entreprises au Maroc.
                 </>
               ) : (
                 <>
-                  An accounting, audit and <em>advisory</em> firm.
+                  Accounting, audit and <em>advisory</em> for companies in Morocco.
                 </>
               )}
             </h1>
             <p className="lede">{c.heroLede}</p>
             <p className="hero-note">{c.heroNote}</p>
-            <p className="tagline">{firm.tagline}</p>
             <div className="hero-actions">
-              <Link className="btn btn-solid" href={pathFor(locale, "/metiers")}>
-                {c.servicesKicker}
-              </Link>
-              <Link className="btn btn-line" href={pathFor(locale, "/contact")}>
+              <Link className="btn btn-solid" href={pathFor(locale, "/contact")}>
                 {c.cta}
+              </Link>
+              <Link className="btn btn-line" href={pathFor(locale, "/metiers")}>
+                {c.servicesKicker}
               </Link>
             </div>
           </div>
@@ -64,11 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 sizes="(max-width: 980px) 92vw, 42vw"
               />
             </figure>
-            <div className="hero-card">
-              <strong>18+</strong>
-              <span>{c.stats[0].label}</span>
-              <p className="cities">Fès · Casablanca · Rabat</p>
-            </div>
+            <p className="hero-places">Fès · Casablanca · Rabat</p>
           </div>
         </div>
       </section>
@@ -82,6 +77,36 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 56 }}>
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">{c.servicesKicker}</p>
+            <h2>{c.servicesTitle}</h2>
+            <p className="lede">{c.servicesLede}</p>
+          </div>
+          <div className="service-index">
+            {services.map((service) => (
+              <Link className="service-row" key={service.slug} href={pathFor(locale, `/metiers/${service.slug}`)}>
+                <span className="num">{service.num}</span>
+                <h3>{service.title}</h3>
+                <p className="summary">{service.summary}</p>
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section trust" style={{ paddingTop: 20 }}>
+        <div className="wrap section-head">
+          <p className="kicker">{c.trustKicker}</p>
+          <h2>{c.trustTitle}</h2>
+        </div>
+        <LogoRail />
       </section>
 
       <section className="section">
@@ -109,36 +134,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <ul className="chips">
-              {c.principles.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
             <Link className="btn btn-line" href={pathFor(locale, "/cabinet")}>
               {c.discover}
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <p className="kicker">{c.servicesKicker}</p>
-            <h2>{c.servicesTitle}</h2>
-            <p className="lede">{c.servicesLede}</p>
-          </div>
-          <div className="service-index">
-            {services.map((service) => (
-              <Link className="service-row" key={service.slug} href={pathFor(locale, `/metiers/${service.slug}`)}>
-                <span className="num">{service.num}</span>
-                <h3>{service.title}</h3>
-                <p className="summary">{service.summary}</p>
-                <span className="arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -160,14 +158,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="section trust">
-        <div className="wrap section-head">
-          <p className="kicker">{c.trustKicker}</p>
-          <h2>{c.trustTitle}</h2>
-        </div>
-        <LogoRail />
       </section>
 
       <section className="section" style={{ paddingTop: 20 }}>
